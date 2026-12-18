@@ -1,16 +1,13 @@
 
 # Get the ProjectBits code
 set(project "projectbits")
+set(FETCHCONTENT_QUIET OFF)
 FetchContent_Declare(
     ${project}
     GIT_REPOSITORY "https://github.com/ilya1725/ProjectBits"
+    GIT_TAG        528453581990252983e94856296a842c5aaceb9d
     GIT_PROGRESS   true
+    SOURCE_SUBDIR  none   # headers only; skip ProjectBits' own CMake build
 )
-
-FetchContent_GetProperties(${project})
-if(NOT ${project}_POPULATED)
-    set(FETCHCONTENT_QUIET OFF)
-    FetchContent_Populate(${project})
-    add_subdirectory(${${project}_SOURCE_DIR} ${${project}_BINARY_DIR} EXCLUDE_FROM_ALL)
-    SET(PROJECTBITS_PATH "${${project}_SOURCE_DIR}" CACHE INTERNAL "ProjectBits path")
-endif()
+FetchContent_MakeAvailable(${project})
+set(PROJECTBITS_PATH "${${project}_SOURCE_DIR}" CACHE INTERNAL "ProjectBits path")
