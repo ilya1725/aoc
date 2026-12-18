@@ -1,0 +1,26 @@
+[workspace]
+name = "Advent of Code"
+channels = ["conda-forge"]
+requires-pixi = ">=0.87.0"
+
+[dependencies]
+actionlint = "==1.7.12"
+cmake = "==4.4.2"
+gcc_linux-64 = "==15.2.0"
+gtest = "==1.17.0"
+gxx_linux-64 = "==15.2.0"
+
+[activation.env]
+BUILD_DIR = "build"
+# scripts/artifact/*.py import the shared helper scripts/log_setup.py
+PYTHONPATH = "$PIXI_PROJECT_ROOT/scripts"
+
+[tasks]
+
+configure = { cmd = "cmake -B ./build -S ./ -G Ninja -DBUILD_NUMBER=$GITHUB_RUN_NUMBER -DCMAKE_INSTALL_PREFIX=./install", depends-on = [], description = "Configure application build" }
+
+build = { cmd = "cmake --build ./build --parallel --target all", depends-on = ["configure"], description = "Build regular applications" }
+targets-all = { cmd = "cmake --build ./build --target help", description = "List every raw CMake target, including internal bookkeeping (verbose)" }
+clean = { cmd = "cmake --build ./build --target clean", description = "Clean generated files for all targets" }
+purge = { cmd = "rm -rf ./build ./build-payload ./upstream", description = "Remove all build folders" }
+
