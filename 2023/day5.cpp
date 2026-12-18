@@ -156,7 +156,7 @@ humidity-to-location map:
         }
 
         uint64_t Traverse(const uint64_t input) const {
-            // Algorithm: the ranges indicated chunks of the input. Need to check teh value in all ranges, in fot it'll just pass through
+            // Algorithm: the ranges indicated chunks of the input. Need to check the value in all ranges, in fot it'll just pass through
             uint64_t output{input};
             // size_t i=0;
             for (const auto & range : range_vector) {

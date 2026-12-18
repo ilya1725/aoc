@@ -115,7 +115,7 @@ namespace part_one {
             for (const auto sample : input[game]) {
                 for (const auto & [ key, value ] : sample) {
                     if (max_value.at(key) < value) {
-                        // If this value is higher than current max - that's teh value
+                        // If this value is higher than current max - that's the value
                         max_value.at(key) = value;
                     }
                 }
