@@ -17,7 +17,7 @@
 #include <variant>
 #include <vector>
 
-#include "time_measure.hpp"
+// #include "time_measure.hpp"
 
 using std::chrono::high_resolution_clock;
 using std::chrono::duration_cast;
@@ -296,7 +296,7 @@ namespace util {
     }
 
     // Verify the string from the now till the end of the possible vector of vectors with caching.
-    // The chache stores the results of the same calculation so no need to do it again
+    // The cache stores the results of the same calculation so no need to do it again
     // begin_possible points to the first vector of begin indexes
     // begin_length points to the first element of the length
     uint64_t count(const std::string_view input,
